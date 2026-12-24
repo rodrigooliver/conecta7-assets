@@ -64,7 +64,7 @@ Deve mostrar o JSON da Bíblia! ✅
 
 O arquivo já foi atualizado automaticamente:
 ```
-mobile/lib/features/bible/domain/models/bible_version_source.dart
+conecta7-mobile/lib/features/bible/domain/models/bible_version_source.dart
 ```
 
 Agora o app usa suas URLs:
@@ -144,7 +144,7 @@ class BibleVersionsCatalog {
 ## 🧪 PASSO 4: Testar
 
 ```bash
-cd mobile
+cd conecta7-mobile
 flutter clean
 flutter pub get
 flutter run
@@ -264,9 +264,9 @@ https://[PROJECT].supabase.co/storage/v1/object/public/conecta7-assets/bibles/ve
 ```typescript
 import { createClient } from '@supabase/supabase-js';
 
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+const api = createClient(SUPABASE_URL, SUPABASE_KEY);
 
-await supabase.storage
+await api.storage
   .from('conecta7-assets')
   .upload('bibles/versions/acf.json', file);
 ```
